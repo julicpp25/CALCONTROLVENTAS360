@@ -1,0 +1,7 @@
+<resources>
+    <color name="primary_green">#166534</color>
+    <color name="primary_dark">#14532D</color>
+    <color name="accent_green">#22C55E</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
