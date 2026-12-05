@@ -73,14 +73,14 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         try {
             val cleanPhone = phone.replace(Regex("[^0-9]"), "")
             val uri = if (cleanPhone.isNotEmpty()) {
-                Uri.parse("https://wa.me/$cleanPhone?text=\${Uri.encode(message)}")
+                Uri.parse("https://wa.me/$cleanPhone?text=${Uri.encode(message)}")
             } else {
-                Uri.parse("https://wa.me/?text=\${Uri.encode(message)}")
+                Uri.parse("https://wa.me/?text=${Uri.encode(message)}")
             }
             val intent = Intent(Intent.ACTION_VIEW, uri)
             startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(this, "No se pudo abrir WhatsApp: \${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No se pudo abrir WhatsApp: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -360,17 +360,17 @@ fun VoiceSaleComposeScreen(
                         database.saleDao().insertSale(newSale)
                     }
 
-                    onSpeak("Total de la venta: \${total.toInt()} colones. Venta guardada con éxito.")
+                    onSpeak("Total de la venta: ${total.toInt()} colones. Venta guardada con éxito.")
                     items = emptyList()
                 }
             } else {
                 // Parse amount
-                val match = Regex("(\\\\d+(?:[.,]\\\\d+)?)").find(spoken)
+                val match = Regex("(\\d+(?:[.,]\\d+)?)").find(spoken)
                 if (match != null) {
                     val num = match.value.replace(',', '.').toDoubleOrNull() ?: 1000.0
                     val newItem = SaleItem(
                         id = UUID.randomUUID().toString(),
-                        description = spoken.replace(match.value, "").trim().ifEmpty { "Artículo \${items.size + 1}" },
+                        description = spoken.replace(match.value, "").trim().ifEmpty { "Artículo ${items.size + 1}" },
                         quantity = 1.0,
                         unitPrice = num,
                         subtotal = num
@@ -405,7 +405,7 @@ fun VoiceSaleComposeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(text = item.description, fontWeight = FontWeight.Medium)
-                        Text(text = "₡\${item.subtotal.toInt()}", fontWeight = FontWeight.Bold)
+                        Text(text = "₡${item.subtotal.toInt()}", fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -447,7 +447,7 @@ fun VoiceSaleComposeScreen(
                     coroutineScope.launch(Dispatchers.IO) {
                         database.saleDao().insertSale(newSale)
                     }
-                    onSpeak("Total de la venta: \${total.toInt()} colones.")
+                    onSpeak("Total de la venta: ${total.toInt()} colones.")
                     items = emptyList()
                 },
                 enabled = items.isNotEmpty(),
@@ -455,7 +455,7 @@ fun VoiceSaleComposeScreen(
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF166534))
             ) {
-                Text("Cobrar: ₡\${total.toInt()}", fontWeight = FontWeight.Bold)
+                Text("Cobrar: ₡${total.toInt()}", fontWeight = FontWeight.Bold)
             }
         }
     }
