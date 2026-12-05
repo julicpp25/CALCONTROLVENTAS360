@@ -1,0 +1,6 @@
+{
+  "name": "VerdulApp - Punto de Venta & Voz",
+  "description": "Aplicación móvil para verdulería, frutería y abarrotes con cuenta rápida por voz en español, importador de pedidos WhatsApp, gestión de fiados, cierre de caja y almacenamiento offline.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
